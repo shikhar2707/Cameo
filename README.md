@@ -136,7 +136,30 @@ Reaction windows are 5s timers owned by the server, which then applies `CLOSE_RE
   and a player may react by throwing "any" matching card — the server picks the slot.
 - After a power, the turn still offers the end-of-turn Cameo option before advancing (no
   further replace/match), consistent with "Cameo at the end of every turn".
-- No sound, turn timer, AI bots, chat, or matchmaking (out of scope for the MVP).
+- No turn timer, AI bots, chat, or matchmaking (out of scope for the MVP).
+
+---
+
+## Music
+
+A menu theme loops on Login/Home/Lobby, and a quiet background track loops once a
+round starts (fading out/in between the two, plus a mute button in the bottom-right
+corner). See [client/src/hooks/useMusic.tsx](client/src/hooks/useMusic.tsx).
+
+Audio files are **not included in the repo** — only add files you have the rights to
+use, especially since this repo may be public. Drop your own MP3s here:
+
+```
+client/public/audio/
+  menu.mp3          <- main menu theme
+  game/
+    track-1.mp3      <- in-game background track (looped at low volume)
+```
+
+To add more in-game tracks (picked randomly at the start of each round), drop e.g.
+`track-2.mp3` in `client/public/audio/game/` and add `/audio/game/track-2.mp3` to the
+`GAME_TRACKS` array in `useMusic.tsx`. Missing files fail silently — the app just stays
+quiet instead of erroring, so it runs fine without any audio files present.
 
 ---
 

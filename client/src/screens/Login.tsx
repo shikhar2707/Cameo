@@ -1,14 +1,19 @@
 import { useState } from 'react';
 import { useGame } from '../hooks/useGame';
+import { useMusic } from '../hooks/useMusic';
 
 export function Login() {
   const { login } = useGame();
+  const { unlockAudio } = useMusic();
   const [username, setUsername] = useState('');
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim() || busy) return;
+    // This click is a user gesture, so it's a reliable place to unlock
+    // autoplay-restricted audio before the menu theme starts.
+    unlockAudio();
     setBusy(true);
     try {
       await login(username.trim());
